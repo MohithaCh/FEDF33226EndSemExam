@@ -1,25 +1,34 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
 
-function App() {
+const students = Array.from({ length: 100 }, (_, i) => `Student ${i + 1}`);
+
+export default function App() {
+  const [page, setPage] = useState(1);
+  const perPage = 10;
+
+  const start = (page - 1) * perPage;
+  const current = students.slice(start, start + perPage);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <h2>Student Records</h2>
+
+      {current.map((s, i) => (
+        <p key={i}>{s}</p>
+      ))}
+
+      <button onClick={() => setPage(p => p - 1)} disabled={page === 1}>
+        Prev
+      </button>
+
+      <span> Page {page} </span>
+
+      <button
+        onClick={() => setPage(p => p + 1)}
+        disabled={start + perPage >= students.length}
+      >
+        Next
+      </button>
     </div>
   );
 }
-
-export default App;
